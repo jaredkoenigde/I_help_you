@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243d">
+<title>Alltagshilfe – Praktische Unterstützung im Alltag</title>
+<style>
+:root{--navy:#10243d;--blue:#24527a;--sky:#eaf2f8;--ink:#17283a;--muted:#667789;--white:#fff;--line:#dce5ec;--accent:#8fc5e8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f7f9fb;line-height:1.55}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.04em;color:var(--navy)}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--navy);color:white;display:grid;place-items:center;font-size:19px}
+.navlinks{display:flex;align-items:center;gap:24px;color:#42566a;font-size:14px;font-weight:600}
+.navlinks a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--navy);color:white}
+.btn-primary:hover{background:#1b3c60}
+.btn-light{background:white;color:var(--navy);border:1px solid var(--line)}
+.menu-toggle{display:none;background:none;border:0;font-size:25px;color:var(--navy);cursor:pointer}
+.hero{background:linear-gradient(125deg,#10243d 0%,#183b5d 68%,#24527a 100%);color:white;overflow:hidden}
+.hero-inner{max-width:1120px;margin:auto;padding:88px 22px 84px;display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center}
+.eyebrow{display:inline-block;color:#c5e3f7;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:15px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.06;letter-spacing:-.04em;margin:0 0 20px;max-width:690px}
+.hero p{font-size:18px;color:#d7e4ef;max-width:570px;margin:0 0 28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-primary{background:#fff;color:var(--navy)}
+.hero .btn-light{background:transparent;color:#fff;border-color:#7893aa}
+.hero-art{min-height:260px;display:grid;place-items:center;position:relative}
+.hero-circle{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;border:1px solid #6f8da8;background:radial-gradient(circle at 35% 30%,#47769b,#1a3b5c 65%);display:grid;place-items:center;box-shadow:0 24px 70px #08182766}
+.hero-symbol{font-size:100px;color:#ffffff;text-shadow:0 3px 14px #07152588;filter:drop-shadow(0 10px 12px #07152566)}
+.float-tag{position:absolute;background:#fff;color:var(--navy);padding:11px 15px;border-radius:13px;font-size:13px;font-weight:750;box-shadow:0 10px 30px #07152544}
+.tag-one{top:26px;left:0}.tag-two{right:0;bottom:22px}
+section{scroll-margin-top:84px}
+.section{max-width:1120px;margin:auto;padding:76px 22px}
+.section-head{text-align:center;max-width:650px;margin:0 auto 34px}
+.kicker{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h2{font-size:clamp(29px,4vw,40px);line-height:1.15;letter-spacing:-.03em;color:var(--navy);margin:8px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;text-align:left;box-shadow:0 8px 26px #17314b08;cursor:pointer;display:flex;flex-direction:column;min-height:220px;transition:transform .18s,box-shadow .18s,border-color .18s}
+.offer:hover,.offer:focus-visible{transform:translateY(-4px);box-shadow:0 16px 35px #17314b14;border-color:#a9c5d9;outline:none}
+.offer-icon{width:52px;height:52px;border-radius:15px;background:#e4eff7;color:#10243d;display:grid;place-items:center;font-size:26px;font-weight:800;margin-bottom:17px;border:1px solid #c8dbea}
+.offer h3{margin:0 0 5px;color:var(--navy);font-size:18px}
+.offer p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.offer-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.price{font-weight:800;color:var(--navy)}
+.more{font-size:13px;font-weight:750;color:var(--blue)}
+.booking-band{background:var(--sky);border-top:1px solid #dce8f1;border-bottom:1px solid #dce8f1}
+.booking-inner{max-width:1120px;margin:auto;padding:58px 22px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.booking-inner h2{margin-top:0}
+.booking-inner p{margin:0;color:var(--muted);max-width:620px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.info-card{padding:22px;border:1px solid var(--line);border-radius:16px;background:white}
+.info-card span{font-size:25px}
+.info-card h3{color:var(--navy);font-size:17px;margin:10px 0 5px}
+.info-card p{color:var(--muted);font-size:14px;margin:0}
+.contact{background:var(--navy);color:white}
+.contact-inner{max-width:1120px;margin:auto;padding:58px 22px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.contact h2{color:white;margin-top:0}
+.contact p{color:#d1dfeb;margin:0}
+footer{background:#0b1b2c;color:#b8c8d7;padding:20px 22px;text-align:center;font-size:12px}
+.modal-backdrop{position:fixed;inset:0;background:#081827a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal-backdrop.open{display:flex}
+.modal{background:white;border-radius:20px;max-width:510px;width:100%;max-height:min(85vh,720px);overflow:auto;padding:27px;box-shadow:0 24px 80px #0005;position:relative}
+.modal-close{position:absolute;right:16px;top:14px;width:38px;height:38px;border:0;border-radius:50%;background:#eef3f7;color:var(--navy);font-size:22px;cursor:pointer}
+.modal-icon{width:58px;height:58px;border-radius:17px;background:#e4eff7;color:#10243d;display:grid;place-items:center;font-size:29px;font-weight:800;margin-bottom:15px;border:1px solid #c8dbea}
+.modal h2{font-size:29px;margin:0 45px 8px 0}
+.modal-price{font-weight:800;color:var(--blue);margin-bottom:15px}
+.modal p,.modal li{color:#526579;font-size:15px}
+.modal ul{padding-left:20px}
+.modal .btn{width:100%;margin-top:12px}
+.note{font-size:12px!important;color:#788898!important;margin-top:13px}
+@media(max-width:760px){
+ .nav{padding:12px 17px}.menu-toggle{display:block}.navlinks{display:none;position:absolute;top:62px;left:0;right:0;background:white;padding:18px 22px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}.navlinks.open{display:flex}.navlinks .btn{width:100%}
+ .hero-inner{padding:62px 20px 55px;grid-template-columns:1fr;gap:20px}.hero-art{min-height:180px}.hero-circle{width:190px}.hero-symbol{font-size:72px}.tag-one{left:5%;top:5px}.tag-two{right:4%;bottom:4px}
+ .section{padding:58px 18px}.offers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.offer{padding:16px;min-height:205px}.offer-icon{width:45px;height:45px;font-size:23px}.offer h3{font-size:16px}.offer p{font-size:13px}.offer-bottom{align-items:flex-start;gap:7px;flex-direction:column}
+ .booking-inner,.contact-inner{padding:44px 20px;align-items:flex-start;flex-direction:column}.info-grid{grid-template-columns:1fr}.modal{padding:23px}
+}
+@media(max-width:390px){.offers{grid-template-columns:1fr}.offer{min-height:175px}.hero-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav" aria-label="Hauptnavigation">
+  <a class="brand" href="#start"><span class="brand-mark">✦</span><span>ALLTAGSHILFE</span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  <div class="navlinks" id="navlinks">
+   <a href="#angebote">Angebote</a><a href="#ablauf">So funktioniert's</a><a href="#kontakt">Kontakt</a>
+   <a class="btn btn-primary" href="#buchen">Termin buchen</a>
+  </div>
+ </nav>
+</header>
+<main>
+<section class="hero" id="start">
+ <div class="hero-inner">
+  <div>
+   <span class="eyebrow">Praktische Unterstützung im Alltag</span>
+   <h1>Mehr Zeit für die wichtigen Dinge.</h1>
+   <p>Ob Haushalt, Auto oder kleine Aufgaben draußen – ich unterstütze dich mit praktischer Hilfe und fairen, transparenten Preisen.</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#angebote">Angebote entdecken <span>↓</span></a><a class="btn btn-light" href="#buchen">Termin buchen</a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="hero-circle"><div class="hero-symbol">✦</div></div><div class="float-tag tag-one">✓ Zuverlässig</div><div class="float-tag tag-two">Faire Preise</div></div>
+ </div>
+</section>
+<section class="section" id="angebote">
+ <div class="section-head"><span class="kicker">Meine Leistungen</span><h2>Wobei ich helfen kann</h2><p>Klicke auf ein Angebot, um mehr über den Umfang und den Preis zu erfahren.</p></div>
+ <div class="offers" id="offers"></div>
+</section>
+<section class="booking-band" id="buchen">
+ <div class="booking-inner"><div><span class="kicker">Einfach online buchen</span><h2>Hier buchen</h2><p>Wähle deine gewünschte Dienstleistung und frage deinen Wunschtermin an. Der Buchungskalender wird hier später direkt eingebunden.</p></div><a class="btn btn-primary" href="#angebote">Hier buchen <span>→</span></a></div>
+</section>
+<section class="section" id="ablauf">
+ <div class="section-head"><span class="kicker">In wenigen Schritten</span><h2>So einfach geht's</h2><p>Deine Unterstützung ist nur wenige Klicks entfernt.</p></div>
+ <div class="info-grid">
+  <article class="info-card"><span>①</span><h3>Wunschleistung auswählen</h3><p>Such dir das passende Angebot aus und schau dir die Informationen und Preise an.</p></article>
+  <article class="info-card"><span>②</span><h3>Termin auswählen</h3><p>Wähle im Kalender einen freien Tag aus, der für dich passt.</p></article>
+  <article class="info-card"><span>③</span><h3>Einfach buchen</h3><p>Sende deine Buchungsanfrage ab. Du erhältst anschließend eine Rückmeldung zur Bestätigung.</p></article>
+ </div>
+</section>
+<section class="contact" id="kontakt"><div class="contact-inner"><div><h2>Noch Fragen?</h2><p>Du möchtest etwas wissen oder ein individuelles Anliegen besprechen?</p></div><a class="btn btn-light" href="#buchen">Zur Terminübersicht</a></div></section>
+</main>
+<footer>© <span id="year"></span> Alltagshilfe · Alle Preise und Leistungen werden vor einer Buchung noch einmal abgestimmt.</footer>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><button class="modal-close" id="modalClose" aria-label="Fenster schließen">×</button><div class="modal-icon" id="modalIcon">⌂</div><h2 id="modalTitle">Angebot</h2><div class="modal-price" id="modalPrice"></div><p id="modalDescription"></p><ul id="modalList"></ul><button class="btn btn-primary" id="modalBook">Termin für dieses Angebot anfragen</button><p class="note">Prototyp: Der Buchungskalender und die automatische Tages-Sperre werden später verbunden. Diese Vorschau versendet noch keine Buchungen.</p></div>
+</div>
+<script>
+const offers = [
+ {id:"hausputz",icon:"⌂",name:"Kompletter Hausputz",price:"45 € pro Einsatz",short:"Frischer Glanz und Ordnung in den eigenen vier Wänden.",description:"Unterstützung bei den wichtigsten Reinigungsarbeiten im Haushalt.",items:["Fenster putzen","Böden saugen und wischen","Aufräumen, soweit es vor Ort möglich ist"]},
+ {id:"auto",icon:"◉",name:"Super-Autoreinigung",price:"30 € pro Fahrzeug",short:"Eine gründliche Reinigung für den Innenraum deines Autos.",description:"Der Innenraum wird gereinigt und die Autoscheiben werden geputzt.",items:["Innenraum aussaugen","Oberflächen abwischen","Autoscheiben putzen"]},
+ {id:"draussen",icon:"⌁",name:"Fegen & Schneeschieben",price:"15 € pro Einsatz",short:"Hilfe bei kleinen Arbeiten rund ums Haus.",description:"Praktische Unterstützung für vereinbarte Außenbereiche.",items:["Wege und Eingangsbereich fegen","Im Winter vereinbarte kleine Flächen von Schnee befreien"]},
+ {id:"aufraeumen",icon:"▤",name:"Aufräum- & Sortierhilfe",price:"20 € pro Stunde",short:"Gemeinsam wieder Übersicht und Ordnung schaffen.",description:"Hilfe beim Sortieren und Ordnen von alltäglichen Dingen.",items:["Gegenstände sortieren","Regale oder Ablagen ordnen","Gemeinsam eine übersichtliche Ordnung schaffen"]},
+ {id:"besorgungen",icon:"➜",name:"Besorgungen in der Nähe",price:"15 € pro Auftrag",short:"Kleine Besorgungen nach vorheriger Absprache.",description:"Ich unterstütze bei vereinbarten Besorgungen in der näheren Umgebung.",items:["Auftrag vorher gemeinsam absprechen","Kosten für Einkäufe kommen zusätzlich hinzu"]},
+ {id:"extra",icon:"＋",name:"Extra-Wünsche",price:"Ab 5 €",short:"Eine zusätzliche kleine Aufgabe nach Absprache.",description:"Du hast einen weiteren Wunsch? Wir besprechen vorher, ob und zu welchem Preis ich helfen kann.",items:["Weitere Extras ab 5 € je nach Aufwand","Preis wird vorab abgesprochen"]},
+ {id:"notfall",icon:"⚡",name:"Kleiner Helfer-Job",price:"5–20 € je nach Aufwand",short:"Wenn eine kleine Aufgabe gerade liegen bleibt.",description:"Für kleinere, individuell vereinbarte Aufgaben, bei denen du Unterstützung gebrauchen kannst.",items:["Aufgabe und Zeitaufwand vorher besprechen","Preis richtet sich nach dem Umfang"]}
+];
+const offersEl=document.getElementById("offers");
+offers.forEach(o=>{
+ const card=document.createElement("button");card.type="button";card.className="offer";card.setAttribute("aria-label",o.name+" – weitere Informationen");
+ card.innerHTML=`<span class="offer-icon" aria-hidden="true">${o.icon}</span><h3>${o.name}</h3><p>${o.short}</p><span class="offer-bottom"><span class="price">${o.price}</span><span class="more">Mehr erfahren ↗</span></span>`;
+ card.addEventListener("click",()=>openModal(o));offersEl.appendChild(card);
+});
+const backdrop=document.getElementById("modalBackdrop"),closeBtn=document.getElementById("modalClose");
+function openModal(o){
+ document.getElementById("modalIcon").textContent=o.icon;
+ document.getElementById("modalTitle").textContent=o.name;
+ document.getElementById("modalPrice").textContent=o.price;
+ document.getElementById("modalDescription").textContent=o.description;
+ const ul=document.getElementById("modalList");ul.replaceChildren();
+ o.items.forEach(item=>{const li=document.createElement("li");li.textContent=item;ul.appendChild(li)});
+ document.getElementById("modalBook").onclick=()=>{closeModal();document.getElementById("buchen").scrollIntoView({behavior:"smooth"})};
+ backdrop.classList.add("open");closeBtn.focus();document.body.style.overflow="hidden";
+}
+function closeModal(){backdrop.classList.remove("open");document.body.style.overflow="";lastFocused?.focus()}
+let lastFocused=null;
+offersEl.addEventListener("click",e=>{lastFocused=e.target.closest("button")});
+closeBtn.addEventListener("click",closeModal);
+backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&backdrop.classList.contains("open"))closeModal()});
+const menuToggle=document.getElementById("menuToggle"),navlinks=document.getElementById("navlinks");
+menuToggle.addEventListener("click",()=>{const open=navlinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.textContent=open?"×":"☰"});
+navlinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navlinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰"}));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
